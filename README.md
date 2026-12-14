@@ -4,7 +4,7 @@
 
 - in `backend` folder
   - docker, `docker compose up`
-  - Spring Boot from maven `./mvnw spring-boot:run`
+  - Spring Boot from maven `./mvnw spring-boot:run` (macOs, Linux) or `.\mvnw.cmd spring-boot:run` (Windows Powershell)
 - in `frontend/dashboard` folder
   - install `npm i`
   - run `npm run dev`
