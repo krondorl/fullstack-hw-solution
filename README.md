@@ -19,6 +19,18 @@ You can test the server at `http://localhost:8080/`.
 
 For example `GET http://localhost:8080/sensors`
 
+## Architecture
+
+### FE
+
+- routing and framework: Next.js
+- fetch, cache, sync: Tanstack Query
+
+### BE
+
+- already given stack
+- Optional types
+
 ## Test Environment
 
 ### macOs
