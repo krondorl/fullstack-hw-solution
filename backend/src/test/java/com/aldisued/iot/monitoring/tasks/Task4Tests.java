@@ -1,9 +1,11 @@
 package com.aldisued.iot.monitoring.tasks;
 
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import com.aldisued.iot.monitoring.IntegrationTestBase;
 import com.aldisued.iot.monitoring.dto.SensorDto;
+import com.aldisued.iot.monitoring.entity.Sensor;
 import com.aldisued.iot.monitoring.entity.SensorType;
 import com.aldisued.iot.monitoring.repository.SensorRepository;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -30,6 +32,26 @@ public class Task4Tests extends IntegrationTestBase {
   @AfterEach
   public void tearDown() {
     sensorRepository.deleteAll();
+  }
+
+  @Test
+  public void listSensors() throws Exception {
+    mockMvc.perform(MockMvcRequestBuilders.get(BASE_ENDPOINT))
+        .andExpect(status().isOk())
+        .andExpect(jsonPath("$.length()").value(0));
+
+    Sensor temperature = sensorRepository.save(new Sensor("Temperature", SensorType.TEMPERATURE));
+    Sensor humidity = sensorRepository.save(new Sensor("Humidity", SensorType.HUMIDITY));
+
+    mockMvc.perform(MockMvcRequestBuilders.get(BASE_ENDPOINT))
+        .andExpect(status().isOk())
+        .andExpect(jsonPath("$.length()").value(2))
+        .andExpect(jsonPath("$[0].id").value(humidity.getId().toString()))
+        .andExpect(jsonPath("$[0].name").value("Humidity"))
+        .andExpect(jsonPath("$[0].type").value("HUMIDITY"))
+        .andExpect(jsonPath("$[1].id").value(temperature.getId().toString()))
+        .andExpect(jsonPath("$[1].name").value("Temperature"))
+        .andExpect(jsonPath("$[1].type").value("TEMPERATURE"));
   }
 
   @Test
