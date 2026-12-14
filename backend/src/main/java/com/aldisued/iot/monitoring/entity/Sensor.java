@@ -2,6 +2,8 @@ package com.aldisued.iot.monitoring.entity;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -22,11 +24,13 @@ public class Sensor {
   private String name;
 
   @Column(nullable = false)
-  private String type;
+  @Enumerated(EnumType.STRING)
+  private SensorType type;
 
-  public Sensor() {}
+  protected Sensor() {
+  }
 
-  public Sensor(String name, String type) {
+  public Sensor(String name, SensorType type) {
     this.name = name;
     this.type = type;
   }
@@ -47,11 +51,11 @@ public class Sensor {
     this.name = name;
   }
 
-  public String getType() {
+  public SensorType getType() {
     return type;
   }
 
-  public void setType(String type) {
+  public void setType(SensorType type) {
     this.type = type;
   }
 
