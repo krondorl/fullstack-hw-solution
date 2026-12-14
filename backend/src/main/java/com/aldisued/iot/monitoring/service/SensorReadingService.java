@@ -4,6 +4,7 @@ import com.aldisued.iot.monitoring.dto.SensorReadingDto;
 import com.aldisued.iot.monitoring.entity.SensorReading;
 import com.aldisued.iot.monitoring.repository.SensorReadingRepository;
 import com.aldisued.iot.monitoring.repository.SensorRepository;
+import jakarta.persistence.EntityNotFoundException;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -19,8 +20,15 @@ public class SensorReadingService {
   }
 
   public SensorReading saveSensorReading(SensorReadingDto sensorReadingDto) {
-    //TODO: Task 3
-    return null;
+    var sensorId = sensorReadingDto.sensorId();
+    var sensor = sensorRepository.findById(sensorId)
+        .orElseThrow(() -> new EntityNotFoundException("Sensor not found: " + sensorId));
+
+    return sensorReadingRepository.save(new SensorReading(
+        sensorReadingDto.value(),
+        sensorReadingDto.timestamp(),
+        sensor
+    ));
   }
 
 }
