@@ -13,6 +13,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en">
       <body>
+        <h1 className="dashboard-title">
+          <Link href="/">IoT Monitoring Dashboard</Link>
+        </h1>
         <header>
           <nav className="main-nav" aria-label="Main navigation">
             <Link href="/sensors">Sensors</Link>
