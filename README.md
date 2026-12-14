@@ -1,11 +1,31 @@
-# Fullstack Monitoring — Interview Exercise
+# Fullstack Homework Solution
 
-This repository contains two independent parts of the exercise. Each has its
-own task list — start there:
+## How to Run
 
-- **Backend (Spring Boot / Java):** [`backend/TASKS.md`](backend/TASKS.md)
-- **Frontend (Angular):** [`frontend/TASK.md`](frontend/TASK.md)
+- in `backend` folder
+  - docker, `docker compose up`
+  - Spring Boot from maven `./mvnw spring-boot:run`
+- in `frontend/dashboard` folder
+  - install `npm i`
+  - run `npm run dev`
 
-Read the task file for the part you're working on first; it explains the
-setup steps, requirements, and how your work will be verified (e.g. which
-test classes to run).
+## Test Environment
+
+### macOs
+
+- Node.js 26.13.1
+- Apache Maven 3.10.3
+- Java 25.0.5.1, vendor: Eclipse Adoptium
+- containers: Rancher Desktop
+- Terminal
+- Postman Desktop
+
+## Screenshots
+
+![Intro Screen](docs/fe1.png)
+
+![Sensors](docs/fe2.png)
+
+![Sensor Readings](docs/fe3.png)
+
+![Alerts](docs/fe4.png)
