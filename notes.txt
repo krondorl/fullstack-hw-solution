@@ -1,3 +1,7 @@
 For running the test, use
 
 ./mvnw -Dapi.version=1.44 -Dtest=Task0Test test
+
+DOCKER_HOST="unix://$HOME/.rd/docker.sock" ./mvnw -Dapi.version=1.44 -Dtest=Task1Tests test
+
+./mvnw -Dtest=Task1Tests test
