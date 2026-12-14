@@ -9,6 +9,16 @@
   - install `npm i`
   - run `npm run dev`
 
+## Frontend
+
+Open browser at `http://localhost:3000/`
+
+## Backend
+
+You can test the server at `http://localhost:8080/`.
+
+For example `GET http://localhost:8080/sensors`
+
 ## Test Environment
 
 ### macOs
