@@ -1,8 +1,11 @@
 package com.aldisued.iot.monitoring.controller;
 
 import com.aldisued.iot.monitoring.dto.SensorReadingDto;
+import com.aldisued.iot.monitoring.dto.SensorReadingResponse;
 import com.aldisued.iot.monitoring.entity.SensorReading;
 import com.aldisued.iot.monitoring.service.SensorReadingService;
+import java.util.List;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -16,6 +19,11 @@ public class SensorReadingController {
 
   public SensorReadingController(SensorReadingService sensorReadingService) {
     this.sensorReadingService = sensorReadingService;
+  }
+
+  @GetMapping
+  public List<SensorReadingResponse> getSensorReadings() {
+    return sensorReadingService.findAllSensorReadings();
   }
 
   @PostMapping

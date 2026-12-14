@@ -6,9 +6,13 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import com.aldisued.iot.monitoring.dto.SensorReadingDto;
 import com.aldisued.iot.monitoring.entity.Sensor;
 import com.aldisued.iot.monitoring.entity.SensorType;
+import com.aldisued.iot.monitoring.repository.SensorReadingRepository;
 import com.aldisued.iot.monitoring.repository.SensorRepository;
+import com.aldisued.iot.monitoring.service.SensorReadingService;
+import java.time.LocalDateTime;
 import javax.sql.DataSource;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -25,18 +29,39 @@ class SensorSeedSmokeTest extends IntegrationTestBase {
   @Autowired
   private SensorRepository sensors;
   @Autowired
+  private SensorReadingRepository readings;
+  @Autowired
+  private SensorReadingService sensorReadingService;
+  @Autowired
   private DataSource dataSource;
 
   @Test
-  void seedsEmptyTableAndKeepsExistingSensors() throws Exception {
+  void seedsEmptyTablesAndKeepsExistingData() throws Exception {
     mockMvc.perform(get("/sensors"))
         .andExpect(status().isOk())
         .andExpect(jsonPath("$[*].type").value(
             contains("ATMOSPHERIC_PRESSURE", "HUMIDITY", "TEMPERATURE")));
 
+    mockMvc.perform(get("/sensor-readings"))
+        .andExpect(status().isOk())
+        .andExpect(jsonPath("$.length()").value(9));
+    var seededReadings = readings.findAllResponses();
+    var startupScripts = new ResourceDatabasePopulator(new ClassPathResource("sensors.sql"),
+        new ClassPathResource("sensor-readings.sql"));
+    startupScripts.execute(dataSource);
+    assertThat(readings.findAllResponses()).containsExactlyElementsOf(seededReadings);
+
+    readings.deleteAll();
     sensors.deleteAll();
     var existing = sensors.save(new Sensor("Existing sensor", SensorType.HUMIDITY));
-    new ResourceDatabasePopulator(new ClassPathResource("sensors.sql")).execute(dataSource);
+    startupScripts.execute(dataSource);
     assertThat(sensors.findAll()).containsExactly(existing);
+    assertThat(readings.findAllResponses()).hasSize(3)
+        .allSatisfy(reading -> assertThat(reading.sensorId()).isEqualTo(existing.getId()));
+
+    var saved = sensorReadingService.saveSensorReading(new SensorReadingDto(
+        existing.getId(), 0.5, LocalDateTime.of(2026, 1, 1, 12, 0)));
+    assertThat(readings.findAllResponses()).hasSize(4)
+        .anySatisfy(reading -> assertThat(reading.id()).isEqualTo(saved.getId()));
   }
 }
