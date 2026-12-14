@@ -1,0 +1,3 @@
+For running the test, use
+
+./mvnw -Dapi.version=1.44 -Dtest=Task0Test test

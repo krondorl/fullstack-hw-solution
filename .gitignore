@@ -1,0 +1,28 @@
+# Java and Maven
+/backend/target/
+
+# React dependencies, build output, and coverage
+node_modules/
+/frontend/dist/
+/frontend/build/
+/frontend/coverage/
+/frontend/.vite/
+/frontend/.next/
+/frontend/out/
+*.tsbuildinfo
+
+# Local environment files
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# IDE and OS files
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
